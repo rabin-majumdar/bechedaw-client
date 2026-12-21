@@ -4,3 +4,4 @@ const base =
 export const btnPrimary = `${base} bg-primary text-primary-foreground hover:bg-primary/90`;
 export const btnOutline = `${base} border border-border bg-card text-foreground hover:bg-accent`;
 export const btnInk = `${base} bg-ink text-white hover:bg-ink/90`;
+export const btnLight = `${base} bg-white text-ink hover:bg-white/90`;
