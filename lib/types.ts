@@ -21,6 +21,7 @@ export interface Category {
     name: string;
     description?: string;
     image?: string;
+    listingCount?: number;
 }
 
 export interface Pagination {

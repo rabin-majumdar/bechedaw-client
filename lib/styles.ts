@@ -6,3 +6,4 @@ export const btnOutline = `${base} border border-border bg-card text-foreground 
 export const btnInk = `${base} bg-ink text-white hover:bg-ink/90`;
 export const btnLight = `${base} bg-white text-ink hover:bg-white/90`;
 export const inputClass = "h-10 rounded-xl border border-border bg-card px-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20";
+export const textareaClass = "min-h-28 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20";
