@@ -47,6 +47,15 @@ export const auth = betterAuth({
                     };
                 },
             },
+            update: {
+                before: async (data) => {
+                    const safe = { ...(data as Record<string, unknown>) };
+                    delete safe.role;
+                    delete safe.sellerStatus;
+                    delete safe.isBanned;
+                    return { data: safe };
+                },
+            },
         },
     },
 
