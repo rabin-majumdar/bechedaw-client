@@ -3,8 +3,13 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 
+const uri = process.env.MONGODB_URI;
+if (!uri) throw new Error("MONGODB_URI is not set");
+
 const g = globalThis as unknown as { mongoClient?: MongoClient };
-const client = g.mongoClient ?? new MongoClient(process.env.MONGODB_URI!);
+const client =
+    g.mongoClient ??
+    new MongoClient(uri, { maxPoolSize: 5, serverSelectionTimeoutMS: 8000 });
 if (process.env.NODE_ENV !== "production") g.mongoClient = client;
 const db = client.db("bechedaw");
 
