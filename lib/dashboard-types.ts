@@ -12,6 +12,7 @@ export interface OrderListItem {
     seller?: { _id: string; name: string; email?: string; image?: string; businessName?: string };
     review?: { rating: number; comment: string; createdAt: string };
     refundRequest?: { status: string; reason?: string };
+    shippingAddress?: { fullName: string; phone: string; address: string; city: string };
 }
 
 export interface OrderDetail extends OrderListItem {
@@ -40,4 +41,20 @@ export interface NotificationItem {
 export interface Paged<T> {
     data: T[];
     pagination: Pagination;
+}
+
+export interface SellerListing {
+    _id: string;
+    title: string;
+    description: string;
+    price: number;
+    condition: string;
+    location: string;
+    status: string;
+    views: number;
+    images: string[];
+    createdAt: string;
+    categoryId?: string;
+    category?: { _id: string; name: string };
+    rejectionReason?: string;
 }
