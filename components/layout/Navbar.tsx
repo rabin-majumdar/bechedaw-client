@@ -203,7 +203,7 @@ export function Navbar() {
             },
         });
     }
-
+    if (pathname.startsWith("/dashboard")) return null;
     return (
         <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
             <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">

@@ -5,6 +5,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { btnPrimary } from "@/lib/styles";
 import { Logo } from "./Logo";
+import { usePathname } from "next/navigation";
 
 function XIcon({ className = "size-5" }: { className?: string }) {
     return (
@@ -45,6 +46,8 @@ function handleSubscribe(e: React.FormEvent<HTMLFormElement>) {
 }
 
 export function Footer() {
+    const pathname = usePathname();
+    if (pathname.startsWith("/dashboard")) return null;
     const linkClass = "text-sm text-white/75 transition hover:text-white";
 
     return (
