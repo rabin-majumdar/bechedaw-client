@@ -6,6 +6,7 @@ import { conditionMeta, formatPrice } from "@/lib/format";
 import type { Listing } from "@/lib/types";
 import { ImageGallery } from "@/components/listings/ImageGallery";
 import { BuyButton } from "@/components/listings/BuyButton";
+import { WishlistButton } from "@/components/listings/WishlistButton";
 
 export default async function ListingDetailsPage({
     params,
@@ -73,6 +74,7 @@ export default async function ListingDetailsPage({
 
                     <div className="space-y-1.5">
                         <BuyButton listingId={listing._id} sellerId={listing.seller?._id} status={listing.status} />
+                        <WishlistButton listingId={listing._id} variant="full" />
                         <p className="text-center text-xs text-muted-foreground">Secure online payment · Buyer protection through order tracking</p>
                     </div>
 

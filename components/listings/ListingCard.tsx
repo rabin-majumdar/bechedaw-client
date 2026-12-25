@@ -3,6 +3,7 @@ import { MapPin } from "lucide-react";
 import { btnOutline } from "@/lib/styles";
 import { conditionMeta, formatPrice } from "@/lib/format";
 import type { Listing } from "@/lib/types";
+import { WishlistButton } from "./WishlistButton";
 
 export function ListingCard({ listing }: { listing: Listing }) {
     const meta = conditionMeta[listing.condition];
@@ -20,6 +21,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
                 <span className={`absolute left-3 top-3 rounded-md px-2 py-1 text-xs font-semibold ${meta.className}`}>
                     {meta.label}
                 </span>
+                <WishlistButton listingId={listing._id} />
             </div>
 
             <div className="flex flex-1 flex-col gap-3 p-4">
@@ -31,6 +33,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
                         {formatPrice(listing.price)}
                     </span>
                 </div>
+
 
                 <h3 className="line-clamp-1 text-base font-semibold text-ink">{listing.title}</h3>
                 <p className="line-clamp-2 min-h-10 text-sm text-muted-foreground">{listing.description}</p>
