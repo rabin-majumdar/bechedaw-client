@@ -58,3 +58,38 @@ export interface SellerListing {
     category?: { _id: string; name: string };
     rejectionReason?: string;
 }
+
+export interface AdminUser {
+    _id: string;
+    name: string;
+    email: string;
+    image?: string;
+    role: "user" | "seller" | "admin";
+    sellerStatus?: string;
+    phone?: string;
+    address?: string;
+    businessName?: string;
+    businessDescription?: string;
+    isBanned?: boolean;
+    createdAt: string;
+}
+
+export interface ApplicationItem {
+    _id: string;
+    businessName: string;
+    businessDescription: string;
+    nidOrDocument: string;
+    status: "pending" | "approved" | "rejected";
+    createdAt: string;
+    rejectionReason?: string;
+    applicant?: { _id: string; name: string; email: string; image?: string; role: string };
+}
+
+export interface AdminUserDetail {
+    user: AdminUser;
+    orders: OrderListItem[];
+    seller: {
+        listingsByStatus: Record<string, number>;
+        sales: { orders: number; revenue: number };
+    } | null;
+}
