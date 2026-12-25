@@ -1,0 +1,11 @@
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { requireRole } from "@/lib/session";
+
+export default async function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
+    const user = await requireRole("admin");
+    return (
+        <DashboardShell role="admin" user={{ name: user.name, email: user.email, image: user.image }}>
+            {children}
+        </DashboardShell>
+    );
+}
