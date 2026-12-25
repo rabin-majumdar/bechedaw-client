@@ -11,7 +11,7 @@ export interface OrderListItem {
     buyer?: { _id: string; name: string; email?: string; image?: string };
     seller?: { _id: string; name: string; email?: string; image?: string; businessName?: string };
     review?: { rating: number; comment: string; createdAt: string };
-    refundRequest?: { status: string; reason?: string };
+    refundRequest?: { status: string; reason?: string; adminNote?: string; at?: string };
     shippingAddress?: { fullName: string; phone: string; address: string; city: string };
 }
 
@@ -92,4 +92,42 @@ export interface AdminUserDetail {
         listingsByStatus: Record<string, number>;
         sales: { orders: number; revenue: number };
     } | null;
+}
+
+export interface AdminListing extends SellerListing {
+    isFeatured?: boolean;
+    seller?: { _id: string; name: string; email?: string; businessName?: string };
+}
+
+export interface AdminCategory {
+    _id: string;
+    name: string;
+    description?: string;
+    image?: string;
+    isActive: boolean;
+    listingCount: number;
+    createdAt: string;
+}
+
+export interface PaymentItem {
+    _id: string;
+    orderId: string;
+    transactionId: string;
+    amount: number;
+    method: string;
+    status: string;
+    listingTitle: string;
+    createdAt: string;
+    buyer?: { _id: string; name: string; email: string };
+    seller?: { _id: string; name: string; email: string };
+}
+
+export interface AdminReview {
+    _id: string;
+    rating: number;
+    comment: string;
+    listingTitle: string;
+    createdAt: string;
+    reviewer?: { _id: string; name: string; image?: string };
+    seller?: { _id: string; name: string };
 }
