@@ -21,8 +21,11 @@ function Message({ icon: Icon, title, text }: { icon: typeof Info; title: string
 async function FeaturedGrid() {
     let listings: ListingsResponse["data"];
     try {
-        const res = await apiGet<ListingsResponse>("/listings?featured=true&limit=8");
-        listings = res.data;
+        const featured = await apiGet<ListingsResponse>("/listings?featured=true&limit=8");
+        listings = featured.data;
+        if (listings.length === 0) {
+            listings = (await apiGet<ListingsResponse>("/listings?limit=8&sort=newest")).data;
+        }
     } catch {
         return (
             <Message
