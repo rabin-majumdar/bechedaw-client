@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { GoogleButton, OrDivider } from "@/components/auth/GoogleButton";
 import {
     Card,
     CardContent,
@@ -28,8 +29,17 @@ import { Logo } from "@/components/layout/Logo";
 
 export default function LoginPage() {
     const router = useRouter();
+
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+
+    useEffect(() => {
+        const error = new URLSearchParams(window.location.search).get("error");
+
+        if (error) {
+            toast.error("Google sign-in did not complete. Please try again.");
+        }
+    }, []);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -81,7 +91,9 @@ export default function LoginPage() {
 
                         <h1 className="max-w-md font-heading text-4xl font-bold leading-tight xl:text-5xl">
                             Everything you need,
-                            <span className="text-[#E77B50]"> all in one place.</span>
+                            <span className="text-[#E77B50]">
+                                {" "}all in one place.
+                            </span>
                         </h1>
 
                         <p className="mt-6 max-w-sm leading-7 text-white/65">
@@ -100,6 +112,7 @@ export default function LoginPage() {
                                     </div>
                                 ))}
                             </div>
+
                             <p className="text-sm text-white/65">
                                 A better way to shop online
                             </p>
@@ -132,8 +145,11 @@ export default function LoginPage() {
                         </CardHeader>
 
                         <CardContent className="px-0">
+
+                            {/* Email & Password Login */}
                             <form onSubmit={handleSubmit} className="space-y-5">
 
+                                {/* Email */}
                                 <div className="space-y-2">
                                     <Label htmlFor="email" className="font-medium text-ink">
                                         Email address
@@ -154,6 +170,7 @@ export default function LoginPage() {
                                     </div>
                                 </div>
 
+                                {/* Password */}
                                 <div className="space-y-2">
                                     <Label htmlFor="password" className="font-medium text-ink">
                                         Password
@@ -187,6 +204,7 @@ export default function LoginPage() {
                                     </div>
                                 </div>
 
+                                {/* Login Button */}
                                 <Button
                                     type="submit"
                                     disabled={loading}
@@ -204,32 +222,42 @@ export default function LoginPage() {
                                         </>
                                     )}
                                 </Button>
-
-                                <div className="relative py-2">
-                                    <div className="absolute inset-0 flex items-center">
-                                        <span className="w-full border-t border-clay" />
-                                    </div>
-                                    <div className="relative flex justify-center">
-                                        <span className="bg-white px-3 text-xs font-medium tracking-wider text-muted-foreground">
-                                            NEW TO BECHEDAW?
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <p className="text-center text-sm text-muted-foreground">
-                                    Don&apos;t have an account?{" "}
-                                    <Link
-                                        href="/register"
-                                        className="font-semibold text-primary underline-offset-4 hover:underline"
-                                    >
-                                        Create an account
-                                    </Link>
-                                </p>
                             </form>
 
+                            {/* Google Login */}
+                            <div className="mt-5 space-y-5">
+                                <OrDivider />
+                                <GoogleButton />
+                            </div>
+
+                            {/* Register Link */}
+                            <div className="relative mt-7 py-2">
+                                <div className="absolute inset-0 flex items-center">
+                                    <span className="w-full border-t border-clay" />
+                                </div>
+
+                                <div className="relative flex justify-center">
+                                    <span className="bg-white px-3 text-xs font-medium tracking-wider text-muted-foreground">
+                                        NEW TO BECHEDAW?
+                                    </span>
+                                </div>
+                            </div>
+
+                            <p className="text-center text-sm text-muted-foreground">
+                                Don&apos;t have an account?{" "}
+                                <Link
+                                    href="/register"
+                                    className="font-semibold text-primary underline-offset-4 hover:underline"
+                                >
+                                    Create an account
+                                </Link>
+                            </p>
+
+                            {/* Mobile Copyright */}
                             <p className="mt-8 text-center text-xs text-muted-foreground lg:hidden">
                                 © {new Date().getFullYear()} Bechedaw.com
                             </p>
+
                         </CardContent>
                     </Card>
                 </section>
@@ -237,3 +265,4 @@ export default function LoginPage() {
         </main>
     );
 }
+
