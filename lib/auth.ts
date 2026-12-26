@@ -2,15 +2,21 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
+import { attachDatabasePool } from "@vercel/functions";
 
 const uri = process.env.MONGODB_URI;
 if (!uri) throw new Error("MONGODB_URI is not set");
 
 const g = globalThis as unknown as { mongoClient?: MongoClient };
-const client =
-    g.mongoClient ??
-    new MongoClient(uri, { maxPoolSize: 5, serverSelectionTimeoutMS: 8000 });
-g.mongoClient = client;
+if (!g.mongoClient) {
+    g.mongoClient = new MongoClient(uri, {
+        maxPoolSize: 5,
+        serverSelectionTimeoutMS: 15000,
+        connectTimeoutMS: 15000,
+    });
+    attachDatabasePool(g.mongoClient);
+}
+const client = g.mongoClient;
 const db = client.db("bechedaw");
 
 export const auth = betterAuth({
@@ -18,6 +24,7 @@ export const auth = betterAuth({
     secret: process.env.BETTER_AUTH_SECRET,
     database: mongodbAdapter(db, { client }),
     emailAndPassword: { enabled: true, minPasswordLength: 6 },
+    session: { cookieCache: { enabled: true, maxAge: 60 } },
 
     user: {
         modelName: "users",
