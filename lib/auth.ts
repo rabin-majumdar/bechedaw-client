@@ -3,6 +3,7 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 import { attachDatabasePool } from "@vercel/functions";
+import { createAuthMiddleware, APIError } from "better-auth/api";
 
 const uri = process.env.MONGODB_URI;
 if (!uri) throw new Error("MONGODB_URI is not set");
@@ -37,6 +38,18 @@ export const auth = betterAuth({
             businessDescription: { type: "string", required: false },
             isBanned: { type: "boolean", defaultValue: false, input: false },
         },
+    },
+
+    hooks: {
+        before: createAuthMiddleware(async (ctx) => {
+            if (ctx.path !== "/sign-up/email") return;
+            const password = (ctx.body as { password?: string } | undefined)?.password ?? "";
+            if (password.length < 6 || !/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
+                throw new APIError("BAD_REQUEST", {
+                    message: "Password must be at least 6 characters with one uppercase and one lowercase letter",
+                });
+            }
+        }),
     },
 
     databaseHooks: {
