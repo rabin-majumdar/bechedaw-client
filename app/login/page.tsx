@@ -20,11 +20,11 @@ import {
     EyeOff,
     Mail,
     LockKeyhole,
-    ShoppingBag,
     ArrowRight,
     Loader2,
     ShieldCheck,
 } from "lucide-react";
+import { Logo } from "@/components/layout/Logo";
 
 export default function LoginPage() {
     const router = useRouter();
@@ -71,14 +71,7 @@ export default function LoginPage() {
                     <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />
                     <div className="absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
 
-                    <Link href="/" className="relative z-10 flex items-center gap-3">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white">
-                            <ShoppingBag className="h-6 w-6" />
-                        </div>
-                        <span className="font-heading text-2xl font-bold tracking-tight">
-                            Bechedaw<span className="text-primary">.</span>
-                        </span>
-                    </Link>
+                    <Logo light />
 
                     <div className="relative z-10 my-12">
                         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-clay">
@@ -123,13 +116,7 @@ export default function LoginPage() {
                     <Card className="w-full max-w-md border-0 bg-transparent shadow-none">
 
                         <CardHeader className="space-y-3 px-0 pb-8">
-                            <Link
-                                href="/"
-                                className="mb-5 flex w-fit items-center gap-2 font-heading text-lg font-bold tracking-tight text-ink lg:hidden"
-                            >
-                                <ShoppingBag className="h-6 w-6 text-primary" />
-                                Bechedaw<span className="text-primary">.</span>
-                            </Link>
+                            <Logo />
 
                             <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-clay text-primary">
                                 <LockKeyhole className="h-6 w-6" />

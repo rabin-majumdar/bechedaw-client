@@ -30,6 +30,7 @@ import {
     User,
     CheckCircle2,
 } from "lucide-react";
+import { Logo } from "@/components/layout/Logo";
 
 type Intent = "user" | "seller";
 
@@ -131,18 +132,9 @@ export default function RegisterPage() {
 
                     <div className="absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
 
-                    <Link
-                        href="/"
-                        className="relative z-10 flex items-center gap-3"
-                    >
-                        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white">
-                            <ShoppingBag className="h-6 w-6" />
-                        </div>
-
-                        <span className="font-heading text-2xl font-bold tracking-tight">
-                            Bechedaw<span className="text-primary">.</span>
-                        </span>
-                    </Link>
+                    <div className="relative z-10">
+                        <Logo light />
+                    </div>
 
                     <div className="relative z-10 my-12">
 
@@ -211,13 +203,9 @@ export default function RegisterPage() {
 
                         <CardHeader className="space-y-3 px-0 pb-7">
 
-                            <Link
-                                href="/"
-                                className="mb-4 flex w-fit items-center gap-2 font-heading text-lg font-bold tracking-tight text-ink lg:hidden"
-                            >
-                                <ShoppingBag className="h-6 w-6 text-primary" />
-                                Bechedaw<span className="text-primary">.</span>
-                            </Link>
+                            <div className="mb-4 lg:hidden">
+                                <Logo />
+                            </div>
 
                             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-clay text-primary">
                                 <UserRound className="h-6 w-6" />
