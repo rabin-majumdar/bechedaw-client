@@ -26,6 +26,14 @@ export const auth = betterAuth({
     database: mongodbAdapter(db, { client }),
     emailAndPassword: { enabled: true, minPasswordLength: 6 },
     session: { cookieCache: { enabled: true, maxAge: 60 } },
+    account: { accountLinking: { enabled: true, trustedProviders: ["google"] } },
+    socialProviders: {
+        google: {
+            clientId: process.env.GOOGLE_CLIENT_ID as string,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+            prompt: "select_account",
+        },
+    },
 
     user: {
         modelName: "users",
