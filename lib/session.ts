@@ -3,14 +3,20 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "./auth";
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 export const getSession = cache(async () => {
     const h = await headers();
-    try {
-        return await auth.api.getSession({ headers: h });
-    } catch {
-        await new Promise((r) => setTimeout(r, 300));
-        return auth.api.getSession({ headers: h });
+    let lastError: unknown;
+    for (const wait of [0, 400, 1200]) {
+        if (wait) await sleep(wait);
+        try {
+            return await auth.api.getSession({ headers: h });
+        } catch (err) {
+            lastError = err;
+        }
     }
+    throw lastError;
 });
 
 export async function requireRole(role: "user" | "seller" | "admin") {
