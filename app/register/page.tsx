@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -121,9 +122,10 @@ export default function RegisterPage() {
     }
 
     return (
-        <main className="flex min-h-[calc(100dvh-4rem)] items-center justify-center bg-sand px-4 py-6 sm:px-6 lg:py-8">
+        <main className="flex min-h-[calc(100dvh-4rem)] w-full min-w-0 items-center justify-center overflow-x-clip bg-sand px-4 py-6 sm:px-6 lg:py-8">
 
-            <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-3xl border border-clay bg-white shadow-[0_20px_60px_-20px_rgba(30,27,75,0.15)] lg:grid-cols-2">
+            {/* Main Registration Container */}
+            <div className="mx-auto grid w-full min-w-0 max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-clay bg-white shadow-[0_20px_60px_-20px_rgba(30,27,75,0.15)] lg:grid-cols-2">
 
                 {/* Left Branding Section */}
                 <section className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-white lg:flex xl:p-14">
@@ -163,10 +165,11 @@ export default function RegisterPage() {
                                     <ShoppingBag className="h-4 w-4" />
                                 </div>
 
-                                <div>
+                                <div className="min-w-0">
                                     <p className="font-medium">
                                         Discover great products
                                     </p>
+
                                     <p className="mt-1 text-sm text-white/50">
                                         Explore products and find great deals.
                                     </p>
@@ -178,10 +181,11 @@ export default function RegisterPage() {
                                     <Store className="h-4 w-4" />
                                 </div>
 
-                                <div>
+                                <div className="min-w-0">
                                     <p className="font-medium">
                                         Grow your business
                                     </p>
+
                                     <p className="mt-1 text-sm text-white/50">
                                         Reach customers and showcase your products.
                                     </p>
@@ -197,12 +201,13 @@ export default function RegisterPage() {
                 </section>
 
                 {/* Right Registration Section */}
-                <section className="flex items-center justify-center bg-white p-5 sm:p-10 lg:p-12">
+                <section className="flex min-w-0 items-center justify-center bg-white p-5 sm:p-10 lg:p-12">
 
-                    <Card className="w-full max-w-md border-0 bg-transparent shadow-none">
+                    <Card className="w-full min-w-0 max-w-md border-0 bg-transparent shadow-none">
 
                         <CardHeader className="space-y-3 px-0 pb-7">
 
+                            {/* Mobile Logo */}
                             <div className="mb-4 lg:hidden">
                                 <Logo />
                             </div>
@@ -221,27 +226,28 @@ export default function RegisterPage() {
 
                         </CardHeader>
 
-                        <CardContent className="px-0">
+                        <CardContent className="min-w-0 px-0">
 
                             <form
                                 onSubmit={handleSubmit}
-                                className="space-y-4"
+                                className="w-full min-w-0 space-y-4"
                             >
 
                                 {/* Account Type Selection */}
-                                <div className="space-y-2">
+                                <div className="min-w-0 space-y-2">
 
                                     <Label className="font-medium text-ink">
                                         I want to...
                                     </Label>
 
-                                    <div className="grid grid-cols-2 gap-3">
+                                    <div className="grid min-w-0 grid-cols-2 gap-3">
 
+                                        {/* Buyer */}
                                         <button
                                             type="button"
                                             onClick={() => setRole("user")}
                                             aria-pressed={role === "user"}
-                                            className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-all ${role === "user"
+                                            className={`flex min-w-0 items-center gap-2 rounded-xl border p-3 text-left transition-all sm:gap-3 ${role === "user"
                                                 ? "border-primary bg-primary/5 ring-1 ring-primary"
                                                 : "border-clay bg-sand/40 hover:border-primary/40"
                                                 }`}
@@ -257,6 +263,7 @@ export default function RegisterPage() {
                                                 <p className="text-sm font-semibold text-ink">
                                                     Buy
                                                 </p>
+
                                                 <p className="text-xs text-muted-foreground">
                                                     Shop products
                                                 </p>
@@ -267,11 +274,12 @@ export default function RegisterPage() {
                                             )}
                                         </button>
 
+                                        {/* Seller */}
                                         <button
                                             type="button"
                                             onClick={() => setRole("seller")}
                                             aria-pressed={role === "seller"}
-                                            className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-all ${role === "seller"
+                                            className={`flex min-w-0 items-center gap-2 rounded-xl border p-3 text-left transition-all sm:gap-3 ${role === "seller"
                                                 ? "border-primary bg-primary/5 ring-1 ring-primary"
                                                 : "border-clay bg-sand/40 hover:border-primary/40"
                                                 }`}
@@ -287,6 +295,7 @@ export default function RegisterPage() {
                                                 <p className="text-sm font-semibold text-ink">
                                                     Sell
                                                 </p>
+
                                                 <p className="text-xs text-muted-foreground">
                                                     Grow business
                                                 </p>
@@ -301,13 +310,13 @@ export default function RegisterPage() {
                                 </div>
 
                                 {/* Full Name */}
-                                <div className="space-y-2">
+                                <div className="min-w-0 space-y-2">
 
                                     <Label htmlFor="name" className="font-medium text-ink">
                                         Full name
                                     </Label>
 
-                                    <div className="relative">
+                                    <div className="relative min-w-0">
                                         <User className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
                                         <Input
@@ -317,19 +326,19 @@ export default function RegisterPage() {
                                             placeholder="Enter your full name"
                                             autoComplete="name"
                                             required
-                                            className="h-11 rounded-xl border-clay bg-sand/50 pl-10 focus-visible:border-primary focus-visible:ring-primary/20"
+                                            className="h-11 w-full min-w-0 rounded-xl border-clay bg-sand/50 pl-10 focus-visible:border-primary focus-visible:ring-primary/20"
                                         />
                                     </div>
                                 </div>
 
                                 {/* Email */}
-                                <div className="space-y-2">
+                                <div className="min-w-0 space-y-2">
 
                                     <Label htmlFor="email" className="font-medium text-ink">
                                         Email address
                                     </Label>
 
-                                    <div className="relative">
+                                    <div className="relative min-w-0">
                                         <Mail className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
                                         <Input
@@ -339,19 +348,19 @@ export default function RegisterPage() {
                                             placeholder="you@example.com"
                                             autoComplete="email"
                                             required
-                                            className="h-11 rounded-xl border-clay bg-sand/50 pl-10 focus-visible:border-primary focus-visible:ring-primary/20"
+                                            className="h-11 w-full min-w-0 rounded-xl border-clay bg-sand/50 pl-10 focus-visible:border-primary focus-visible:ring-primary/20"
                                         />
                                     </div>
                                 </div>
 
                                 {/* Password */}
-                                <div className="space-y-2">
+                                <div className="min-w-0 space-y-2">
 
                                     <Label htmlFor="password" className="font-medium text-ink">
                                         Password
                                     </Label>
 
-                                    <div className="relative">
+                                    <div className="relative min-w-0">
                                         <LockKeyhole className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
                                         <Input
@@ -361,7 +370,7 @@ export default function RegisterPage() {
                                             placeholder="Create a password"
                                             autoComplete="new-password"
                                             required
-                                            className="h-11 rounded-xl border-clay bg-sand/50 pl-10 pr-11 focus-visible:border-primary focus-visible:ring-primary/20"
+                                            className="h-11 w-full min-w-0 rounded-xl border-clay bg-sand/50 pl-10 pr-11 focus-visible:border-primary focus-visible:ring-primary/20"
                                         />
 
                                         <button
@@ -384,7 +393,7 @@ export default function RegisterPage() {
                                 </div>
 
                                 {/* Profile Image Upload */}
-                                <div className="space-y-2">
+                                <div className="min-w-0 space-y-2">
 
                                     <Label htmlFor="image" className="font-medium text-ink">
                                         Profile image
@@ -392,7 +401,7 @@ export default function RegisterPage() {
 
                                     <label
                                         htmlFor="image"
-                                        className={`flex cursor-pointer items-center gap-3 rounded-xl border border-dashed p-3 transition-all ${image
+                                        className={`flex min-w-0 cursor-pointer items-center gap-2 rounded-xl border border-dashed p-3 transition-all sm:gap-3 ${image
                                             ? "border-primary bg-primary/5"
                                             : "border-clay bg-sand/40 hover:border-primary/50"
                                             }`}
@@ -427,7 +436,7 @@ export default function RegisterPage() {
                                         type="file"
                                         accept="image/*"
                                         required
-                                        className="sr-only"
+                                        className="sr-only!"
                                         onChange={(e) =>
                                             setImage(e.target.files?.[0] ?? null)
                                         }
@@ -479,6 +488,7 @@ export default function RegisterPage() {
 
                             </form>
 
+                            {/* Mobile Copyright */}
                             <p className="mt-6 text-center text-xs text-muted-foreground lg:hidden">
                                 © {new Date().getFullYear()} Bechedaw.com
                             </p>
