@@ -10,7 +10,7 @@ const g = globalThis as unknown as { mongoClient?: MongoClient };
 const client =
     g.mongoClient ??
     new MongoClient(uri, { maxPoolSize: 5, serverSelectionTimeoutMS: 8000 });
-if (process.env.NODE_ENV !== "production") g.mongoClient = client;
+g.mongoClient = client;
 const db = client.db("bechedaw");
 
 export const auth = betterAuth({
